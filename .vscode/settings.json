@@ -1,0 +1,31 @@
+{
+  "typescript.preferences.quoteStyle": "single",
+  "editor.minimap.enabled": false,
+  "editor.wordWrap": "wordWrapColumn",
+  "editor.wordWrapColumn": 150,
+  "html.format.wrapLineLength": 120,
+  "editor.autoIndent": "full",
+  "editor.formatOnSave": true,
+  "editor.formatOnPaste": true,
+  "editor.formatOnType": true,
+  "editor.renderWhitespace": "none",
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false,
+  "html.format.indentInnerHtml": true,
+  "html.format.wrapAttributes": "auto",
+  "editor.codeActionsOnSave": {
+    "source.addMissingImports": "always",
+    "source.organizeImports": "always"
+  },
+  "eslint.validate": ["typescript"],
+  "eslint.enable": true,
+  "explorer.compactFolders": false,
+  "files.exclude": {
+    "**/.DS_Store": true,
+    "**/.git": true,
+    "node_modules/": true
+  },
+  "typescript.preferences.importModuleSpecifier": "non-relative",
+  "typescript.updateImportsOnFileMove.enabled": "always",
+  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": true,
+}

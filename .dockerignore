@@ -1,0 +1,11 @@
+node_modules
+dist
+.eslintrc.js
+.prettierrc
+.vscode
+.husky
+.test
+.env
+Makefile
+README
+compose.yml
