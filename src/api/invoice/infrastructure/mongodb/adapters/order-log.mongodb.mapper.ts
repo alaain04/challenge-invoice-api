@@ -1,6 +1,6 @@
 import { OrderLog, OrderLogData } from '@api/invoice/domain/entities/order-log.entity';
 import { OrderLogDocument } from '@api/invoice/infrastructure/mongodb/schemas/order-log.schema';
-import { AnyKeys, FilterQuery } from 'mongoose';
+import { AnyKeys, QueryFilter } from 'mongoose';
 
 export class OrderLogMongoDbMapper {
   static toDomain(order: OrderLogDocument): OrderLog {
@@ -17,7 +17,7 @@ export class OrderLogMongoDbMapper {
     };
   }
 
-  static fromQueryFilterDomain(orderId?: string, status?: string): FilterQuery<OrderLogDocument> {
+  static fromQueryFilterDomain(orderId?: string, status?: string): QueryFilter<OrderLogDocument> {
     return {
       ...(orderId ? { orderId } : {}),
       ...(status ? { status } : {}),
