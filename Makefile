@@ -1,16 +1,15 @@
 .EXPORT_ALL_VARIABLES:
 
-NPM_TOKEN := $(NPM_TOKEN)
-
-build_image:
-	@docker buildx build -t dynamic-pricing-api . --build-arg NPM_TOKEN=${NPM_TOKEN} --load
-
 compose_up:
 	@docker-compose up -d
 
 compose_down:
 	@docker-compose down
 
+test_e2e:compose_down
+test_e2e:
+	@docker-compose up -d db
+	
 aws_dev:
 	@aws configure set aws_access_key_id test
 	@aws configure set aws_secret_access_key test

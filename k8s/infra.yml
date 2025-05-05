@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: invoices-api
+  labels:
+    name: invoices-api
+    app: invoices-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: invoices-api
+  template:
+    metadata:
+      name: invoices-api
+      labels:
+        app: invoices-api
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: invoices-api
+          image: local.registry:5001/invoices-api:1.0.0
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+              ephemeral-storage: "200Mi"
+            limits:
+              memory: "256Mi"
+          ports:
+            - containerPort: 3001
+          env:
+            - name: MONGODB_URI
+              value: mongodb://mongodb.default.svc.cluster.local:27017/invoices
+            - name: NODE_ENV
+              value: development
+            - name: SERVER_PORT
+              value: "3001"
+            - name: AWS_ENDPOINT
+              value: http://localstack.default.svc.cluster.local:4566
+            - name: AWS_REGION
+              value: us-east-1
+            - name: AWS_ACCESS_KEY_ID
+              value: dummy
+            - name: AWS_SECRET_ACCESS_KEY
+              value: dummy
+            - name: QUEUE_NAME
+              value: orders-queue-development
+            - name: BUCKET_NAME
+              value: invoices-development
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: invoices-api
+  labels:
+    name: invoices-api
+    app: invoices-api
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 3001
+      targetPort: 3001
+  selector:
+    app: invoices-api
+            

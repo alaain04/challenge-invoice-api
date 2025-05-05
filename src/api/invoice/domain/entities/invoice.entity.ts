@@ -3,7 +3,6 @@ import { BaseEntity, JustProps, ValueObject } from '@libs/entity';
 export class InvoiceData extends ValueObject {
   externalRef: string;
   orderId: string; // Changed from string to string[]
-  path: string;
   sentAt?: Date;
   createdAt?: Date;
   updatedAt?: Date;

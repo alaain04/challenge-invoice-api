@@ -27,7 +27,6 @@ export class OrderConsumer extends SqsConsumer<OrderMessage> {
     const content = message.content;
 
     await this.upsertOrderLogUseCase.execute(content);
-    console.log('Order log upserted', content);
   }
 
 }

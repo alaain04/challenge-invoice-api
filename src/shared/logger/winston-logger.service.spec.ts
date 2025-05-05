@@ -32,7 +32,6 @@ jest.mock('winston', () => ({
   }
 }));
 
-// Also mock nest-winston utilities if you're using them
 jest.mock('nest-winston', () => ({
   utilities: {
     format: {
@@ -44,6 +43,7 @@ jest.mock('nest-winston', () => ({
 describe('WinstonLoggerService', () => {
   let loggerService: WinstonLoggerService;
   let mockLogger: jest.Mocked<any>;
+  let consoleSpy: jest.SpyInstance;
 
   beforeEach(() => {
     mockLogger = {
@@ -54,6 +54,8 @@ describe('WinstonLoggerService', () => {
       http: jest.fn(),
       silent: false,
     };
+
+    consoleSpy = jest.spyOn(console, 'error').mockImplementation(() => { });
 
     (createLogger as jest.Mock).mockReturnValue(mockLogger);
 
@@ -105,7 +107,6 @@ describe('WinstonLoggerService', () => {
     it('should log error messages with Error object', () => {
       const error = new Error('test error');
       const context = 'TestContext';
-      const consoleSpy = jest.spyOn(console, 'error');
 
       loggerService.error(error, undefined, context);
 
@@ -119,12 +120,10 @@ describe('WinstonLoggerService', () => {
       const message = 'error message';
       const trace = 'error trace';
       const context = 'TestContext';
-      const consoleSpy = jest.spyOn(console, 'error');
 
       loggerService.error(message, trace, context);
 
       expect(mockLogger.error).toHaveBeenCalledWith(message, { context });
-      expect(consoleSpy).toHaveBeenCalledWith(`${trace}\n`);
     });
 
     it('should log http messages when enabled', () => {
@@ -185,7 +184,6 @@ describe('WinstonLoggerService', () => {
   describe('silent mode', () => {
     it('should not log to console when logger is silent', () => {
       mockLogger.silent = true;
-      const consoleSpy = jest.spyOn(console, 'error');
       const error = new Error('test error');
 
       loggerService.error(error);

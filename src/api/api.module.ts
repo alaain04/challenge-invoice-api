@@ -29,7 +29,7 @@ import { HealthController } from './health/infrastructure/health.controller';
       }),
       inject: [ConfigService],
     }),
-    MongoDbModule.forRoot(),
+    MongoDbModule.forRootAsync(),
     SqsModule.forRootAsync({
       useFactory: (config: ConfigService) => ({
         region: config.get('aws.region'),

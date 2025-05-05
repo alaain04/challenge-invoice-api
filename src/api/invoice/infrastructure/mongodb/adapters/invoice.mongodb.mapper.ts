@@ -8,7 +8,6 @@ export class InvoiceMongoDbMapper {
     return Invoice.build(invoice._id.toString(), {
       externalRef: invoice.externalRef,
       orderId: invoice.orderId,
-      path: invoice.path,
       sentAt: invoice.sentAt,
       createdAt: invoice.createdAt,
       updatedAt: invoice.updatedAt,
@@ -19,7 +18,6 @@ export class InvoiceMongoDbMapper {
     return {
       externalRef: invoice.externalRef,
       orderId: invoice.orderId,
-      path: invoice.path,
       createdAt: invoice.createdAt,
     };
   }

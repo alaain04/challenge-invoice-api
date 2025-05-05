@@ -11,7 +11,6 @@ describe('InvoiceMongoDbMapper', () => {
         _id: mockId,
         externalRef: 'EXT-123',
         orderId: 'ORDER-123',
-        path: '/path/to/invoice',
         sentAt: new Date('2025-01-01'),
         createdAt: new Date('2025-01-01'),
         updatedAt: new Date('2025-01-01'),
@@ -26,7 +25,6 @@ describe('InvoiceMongoDbMapper', () => {
           data: {
             externalRef: 'EXT-123',
             orderId: 'ORDER-123',
-            path: '/path/to/invoice',
             sentAt: mockDocument.sentAt,
             createdAt: mockDocument.createdAt,
             updatedAt: mockDocument.updatedAt,
@@ -42,7 +40,6 @@ describe('InvoiceMongoDbMapper', () => {
       const domainData: InvoiceData = {
         externalRef: 'EXT-123',
         orderId: 'ORDER-123',
-        path: '/path/to/invoice',
         createdAt: mockDate,
       };
 
@@ -51,7 +48,6 @@ describe('InvoiceMongoDbMapper', () => {
       expect(result).toEqual({
         externalRef: 'EXT-123',
         orderId: 'ORDER-123',
-        path: '/path/to/invoice',
         createdAt: mockDate,
       });
     });

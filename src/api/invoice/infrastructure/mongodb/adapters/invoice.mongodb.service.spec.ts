@@ -15,7 +15,6 @@ describe('InvoiceMongoDbService', () => {
     _id: new Types.ObjectId(),
     externalRef: 'EXT-123',
     orderId: 'ORDER-123',
-    path: '/path/to/invoice',
     sentAt: new Date(),
     createdAt: new Date(),
     updatedAt: new Date(),
@@ -59,7 +58,6 @@ describe('InvoiceMongoDbService', () => {
       const invoiceData = {
         externalRef: 'EXT-123',
         orderId: 'ORDER-123',
-        path: '/path/to/invoice',
       };
 
       mockInvoiceModel.create.mockResolvedValue(mockInvoice);

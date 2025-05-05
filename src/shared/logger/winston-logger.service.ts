@@ -72,10 +72,6 @@ export class WinstonLoggerService implements LoggerService {
     }
 
     logger.error(message, { context });
-
-    if (trace && !logger.silent) {
-      console.error(`${trace}\n`);
-    }
   }
 
   public fatal(message: any, trace?: string, context?: string): any {

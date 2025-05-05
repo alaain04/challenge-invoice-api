@@ -3,9 +3,9 @@ import { InvoiceDto } from '@api/invoice/infrastructure/http/dto/response/invoic
 import { PaginatedResponse } from '@libs/api-utils';
 
 export class InvoicesResponse extends PaginatedResponse<InvoiceDto> {
-  constructor(invoices: Invoice[], total: number, page: number) {
+  constructor(invoices: Invoice[], page: number, total: number,) {
     const invoiceDtos = invoices.map((invoice) => InvoiceDto.fromDomain(invoice));
 
-    super(invoiceDtos, total, page);
+    super(invoiceDtos, page, total);
   }
 }

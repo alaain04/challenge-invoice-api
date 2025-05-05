@@ -31,11 +31,6 @@ pnpm start:dev
 pnpm test:unit
 ```
 
-## Running integration tests
-```sh
-pnpm test:integration
-```
-
 ## Building the application
 ```sh
 pnpm build

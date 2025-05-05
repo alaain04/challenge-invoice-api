@@ -1,0 +1,74 @@
+
+name: CICD 
+
+on:
+  push:
+    branches:
+      - testing
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install pnpm
+        run: npm i -g pnpm
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Run linter
+        run: pnpm lint
+
+      - name: Run tests
+        run: pnpm test:unit
+  
+  build-and-push:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE_NAME: invoices-api
+      IMAGE_TAG: 1.0.0
+      DOCKER_IMAGE: invoices-api:1.0.0  
+      LOCAL_REGISTRY: localhost:5001
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build and tag Docker image
+        run: |
+          docker build -t $DOCKER_IMAGE --build-arg VERSION=$IMAGE_TAG .
+          docker tag "$DOCKER_IMAGE" "$LOCAL_REGISTRY/$DOCKER_IMAGE"
+
+      - name: Push Docker image to registry
+        run: |
+          docker push "$LOCAL_REGISTRY/$DOCKER_IMAGE"
+  
+  deploy-to-k8s:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      
+      - name: Install kubectl (local act)
+        run: |
+          # Using a curl download for local act environment
+          curl -LO "https://dl.k8s.io/release/stable.txt"
+          curl -LO "https://dl.k8s.io/release/$(cat stable.txt)/bin/linux/amd64/kubectl"
+          chmod +x ./kubectl
+          sudo mv ./kubectl /usr/local/bin/kubectl
+          kubectl version --client
+
+      - name: k8s deploy
+        run: |
+          kubectl apply --validate=false -f k8s/infra.yml
+          

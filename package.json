@@ -15,8 +15,7 @@
     "migration:deploy": "prisma migrate deploy",
     "test": "jest --passWithNoTests",
     "test:watch": "jest --watch",
-    "test:unit": "jest --testMatch '**/*.spec.ts'",
-    "test:integration": "jest --testMatch 'test/**/*.ts'"
+    "test:unit": "jest --testMatch '**/*.spec.ts'"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.750.0",

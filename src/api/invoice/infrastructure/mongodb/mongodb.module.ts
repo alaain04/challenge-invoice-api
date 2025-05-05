@@ -7,14 +7,14 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 @Module({})
 export class MongoDbModule {
-  static forRoot(): DynamicModule {
+  static forRootAsync(): DynamicModule {
     const module = MongooseModule.forFeature([
       { name: INVOICE_SCHEMA, schema: InvoiceSchema },
       { name: ORDER_LOG_SCHEMA, schema: OrderLogSchema },
     ]);
 
     module.exports?.push(InvoiceMongoDbService, OrderLogMongoDbService);
-    module.providers?.push(InvoiceMongoDbService);
+    module.providers?.push(InvoiceMongoDbService, OrderLogMongoDbService);
     return module;
   }
 }

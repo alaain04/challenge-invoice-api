@@ -13,9 +13,6 @@ export class Invoice {
   orderId: string;
 
   @Prop()
-  path: string;
-
-  @Prop()
   sentAt?: Date;
 
   @Prop()
