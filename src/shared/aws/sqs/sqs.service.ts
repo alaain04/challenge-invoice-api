@@ -22,6 +22,7 @@ export class SqsService {
       sqs: this.client,
       async handleMessage(message: Message) {
         await handler(message);
+        return message;
       },
     });
 
