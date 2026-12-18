@@ -18,21 +18,21 @@
     "test:unit": "jest --testMatch '**/*.spec.ts'"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.750.0",
-    "@aws-sdk/client-sqs": "^3.799.0",
-    "@aws-sdk/credential-providers": "^3.750.0",
-    "@aws-sdk/lib-storage": "^3.750.0",
+    "@aws-sdk/client-s3": "^3.1193.0",
+    "@aws-sdk/client-sqs": "^3.1193.0",
+    "@aws-sdk/credential-providers": "^3.1193.0",
+    "@aws-sdk/lib-storage": "^3.1193.0",
     "@nestjs/common": "^10.0.0",
     "@nestjs/config": "^4.0.0",
     "@nestjs/core": "^10.0.0",
-    "@nestjs/mongoose": "^11.0.3",
+    "@nestjs/mongoose": "^11.0.4",
     "@nestjs/platform-express": "^10.0.0",
     "@nestjs/swagger": "^11.0.5",
-    "@smithy/node-http-handler": "^4.0.3",
+    "@smithy/node-http-handler": "^4.14.2",
     "class-transformer": "^0.5.1",
     "class-validator": "^0.14.1",
     "lodash": "^4.17.21",
-    "mongoose": "^8.14.1",
+    "mongoose": "^9.13.6",
     "nest-winston": "^1.10.2",
     "reflect-metadata": "^0.2.0",
     "rxjs": "^7.8.1",
@@ -91,5 +91,10 @@
     "node": ">=20.0.0",
     "pnpm": ">=9.0.0"
   },
-  "packageManager": "pnpm@9.0.0"
+  "packageManager": "pnpm@9.0.0",
+  "pnpm": {
+    "overrides": {
+      "proxy-addr@2": "2.0.8"
+    }
+  }
 }
